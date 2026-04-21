@@ -1,0 +1,120 @@
+{
+  "info": {
+    "name": "Rate-Limited API Service",
+    "description": "Endpoints for the Go + Gin rate-limited API (sliding-window log, memory or Redis backend).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "u1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "POST /request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{user_id}}\",\n  \"payload\": {\n    \"anything\": \"hello\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/request",
+          "host": ["{{base_url}}"],
+          "path": ["request"]
+        },
+        "description": "Submit a request for the given user_id. Returns 200 if allowed, 429 if rate-limited, 400 on bad input. Response headers include X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, and Retry-After (429 only)."
+      }
+    },
+    {
+      "name": "POST /request (missing user_id)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"payload\": {\n    \"anything\": \"hello\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/request",
+          "host": ["{{base_url}}"],
+          "path": ["request"]
+        },
+        "description": "Triggers 400 {\"error\":\"user_id required\"}."
+      }
+    },
+    {
+      "name": "POST /request (invalid JSON)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{not valid json"
+        },
+        "url": {
+          "raw": "{{base_url}}/request",
+          "host": ["{{base_url}}"],
+          "path": ["request"]
+        },
+        "description": "Triggers 400 {\"error\":\"invalid_json\"}."
+      }
+    },
+    {
+      "name": "GET /stats (all users)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/stats",
+          "host": ["{{base_url}}"],
+          "path": ["stats"]
+        },
+        "description": "Returns per-user totals: total, allowed, blocked."
+      }
+    },
+    {
+      "name": "GET /stats?user_id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/stats?user_id={{user_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["stats"],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            }
+          ]
+        },
+        "description": "Returns counters plus remaining, reset_at, last_request_at for the given user."
+      }
+    }
+  ]
+}
