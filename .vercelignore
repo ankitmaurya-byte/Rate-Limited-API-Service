@@ -1,0 +1,7 @@
+cmd/
+test/
+docs/
+*.md
+postman_collection.json
+.env
+.env.local

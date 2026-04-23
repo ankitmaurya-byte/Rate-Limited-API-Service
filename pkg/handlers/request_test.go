@@ -11,9 +11,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 
-	"ratelimit-api/internal/limiter"
-	"ratelimit-api/internal/middleware"
-	"ratelimit-api/internal/stats"
+	"ratelimit-api/pkg/limiter"
+	"ratelimit-api/pkg/middleware"
+	"ratelimit-api/pkg/stats"
 )
 
 func TestPostRequest_OK(t *testing.T) {

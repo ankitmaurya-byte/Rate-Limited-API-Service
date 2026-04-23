@@ -6,8 +6,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"ratelimit-api/internal/limiter"
-	"ratelimit-api/internal/stats"
+	"ratelimit-api/pkg/limiter"
+	"ratelimit-api/pkg/stats"
 )
 
 type userStatsResponse struct {

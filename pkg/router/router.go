@@ -3,10 +3,10 @@ package router
 import (
 	"github.com/gin-gonic/gin"
 
-	"ratelimit-api/internal/handlers"
-	"ratelimit-api/internal/limiter"
-	"ratelimit-api/internal/middleware"
-	"ratelimit-api/internal/stats"
+	"ratelimit-api/pkg/handlers"
+	"ratelimit-api/pkg/limiter"
+	"ratelimit-api/pkg/middleware"
+	"ratelimit-api/pkg/stats"
 )
 
 func New(lim limiter.RateLimiter, st stats.Store) *gin.Engine {

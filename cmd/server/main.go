@@ -12,10 +12,10 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"ratelimit-api/internal/config"
-	"ratelimit-api/internal/limiter"
-	"ratelimit-api/internal/router"
-	"ratelimit-api/internal/stats"
+	"ratelimit-api/pkg/config"
+	"ratelimit-api/pkg/limiter"
+	"ratelimit-api/pkg/router"
+	"ratelimit-api/pkg/stats"
 )
 
 func main() {
@@ -67,4 +67,5 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	_ = srv.Shutdown(ctx)
+
 }

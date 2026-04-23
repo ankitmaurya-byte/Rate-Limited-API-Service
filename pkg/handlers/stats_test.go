@@ -11,8 +11,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 
-	"ratelimit-api/internal/limiter"
-	"ratelimit-api/internal/stats"
+	"ratelimit-api/pkg/limiter"
+	"ratelimit-api/pkg/stats"
 )
 
 func statsRouter(t *testing.T) (*gin.Engine, *limiter.Memory, *stats.Memory) {

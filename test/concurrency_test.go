@@ -11,9 +11,9 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"ratelimit-api/internal/limiter"
-	"ratelimit-api/internal/router"
-	"ratelimit-api/internal/stats"
+	"ratelimit-api/pkg/limiter"
+	"ratelimit-api/pkg/router"
+	"ratelimit-api/pkg/stats"
 )
 
 func TestConcurrency_ExactCountPerUser(t *testing.T) {

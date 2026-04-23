@@ -56,6 +56,18 @@ One user: `GET /stats?user_id=u1`
 | `GC_INTERVAL` | `5m` | memory-backend bucket GC (not currently env-driven; see internal/config) |
 | `IDLE_TTL` | `1h` | delete idle users from memory store (not currently env-driven) |
 
+## Deployed (Vercel)
+
+Live: `https://source-asia-flax.vercel.app`
+
+- `GET /healthz`
+- `POST /request`
+- `GET /stats`, `GET /stats?user_id=<id>`
+
+Backend: Upstash for Redis via Vercel Marketplace. Entry point: `api/index.go` (adapts Gin router to Vercel Go serverless). Routing in `vercel.json`. Env vars `REDIS_URL`, `BACKEND=redis`, `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW` are set in the Vercel project.
+
+Redeploy: `vercel deploy --prod --yes`.
+
 ## Postman
 
 Import `postman_collection.json` (repo root) via Postman → **Import**. Collection variables:
